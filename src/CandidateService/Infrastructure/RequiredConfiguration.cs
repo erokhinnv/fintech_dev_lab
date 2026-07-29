@@ -21,7 +21,7 @@ public static class RequiredConfiguration
         if (string.IsNullOrWhiteSpace(value))
         {
             throw new InvalidOperationException(
-                $"Обязательное значение конфигурации '{key}' не задано. Задайте его через переменные окружения или окружение запуска.");
+                $"Required configuration value '{key}' is missing. Set it through environment variables or the launch environment.");
         }
 
         return value;

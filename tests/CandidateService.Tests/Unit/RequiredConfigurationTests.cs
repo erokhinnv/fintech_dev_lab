@@ -33,6 +33,7 @@ public sealed class RequiredConfigurationTests
             RequiredConfiguration.GetValue(configuration, "SQLITE_PATH"));
 
         Assert.Contains("SQLITE_PATH", exception.Message);
+        Assert.DoesNotMatch(@"\p{IsCyrillic}", exception.Message);
     }
 
     /// <summary>
@@ -50,6 +51,7 @@ public sealed class RequiredConfigurationTests
             RequiredConfiguration.GetValue(configuration, "PROVIDER_URL"));
 
         Assert.Contains("PROVIDER_URL", exception.Message);
+        Assert.DoesNotMatch(@"\p{IsCyrillic}", exception.Message);
     }
 
     /// <summary>
